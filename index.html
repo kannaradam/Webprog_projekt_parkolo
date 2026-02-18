@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkolóház Díjkalkulátor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Parkolóház</h1>
+        <form id="parkolás">
+            <div class="csoport">
+                <label for="zona">Parkolási zóna kiválasztása</label>
+                <select id="zona">
+                    <option value="1000">A zóna, 1000 Ft/óra</option>
+                    <option value="1500">B zóna, 1500 Ft/óra</option>
+                    <option value="2000">C zóna, 2000 Ft/óra</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="jarmu">Jármű típusa:</label>
+                <select id="jarmu" required>
+                    <option value="1">Személyautó</option>
+                    <option value="1.5">Kisbusz - másfélszeres ár</option>
+                    <option value="2">Teherautó - kétszeres ár</option>
+                    <option value="2.5">Busz - két és félszeres ár</option>
+                </select>
+            </div>
+
+            <div class="form-group inline">
+                <div>
+                    <label for="orak">Óra:</label>
+                    <input type="number" id="orak" min="0" value="1">
+                </div>
+                <div>
+                    <label for="percek">Perc:</label>
+                    <input type="number" id="percek" min="0" max="59" value="0">
+                </div>
+            </div>
+            <button type="button" onclick="kiSzamitas()">Díj kiszámítása</button>
+        </form>
+
+        <div id="eredmeny" class="result-box" style="display: none;">
+            <h3>Parkolási jegy</h3>
+            <p id="erZona"></p>
+            <p id="erJarmu"></p>
+            <p id="erIdo"></p>
+            <hr>
+            <h2 id="eredmeny"></h2>
+        </div>
+
+    </div>
+</body>
+
+</html>
